@@ -4,19 +4,7 @@
 name: debian-clean-build
 on:
   workflow_dispatch:
-   inputs:
-      mesa_source:
-        description: 'Mesaのソースコードを選択'
-        required: true
-        default: 'upstream'
-        type: choice
-        options:
-          - upstream
-          - ubuntu
-
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-
+  
 permissions:
   contents: write  # これがリリース作成に必要
 
