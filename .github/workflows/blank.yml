@@ -19,6 +19,7 @@ jobs:
         run: |
           chmod +x *.sh
           ./main-control.sh
+          chmod 777 images
 
       - name: Get current date
         id: date
