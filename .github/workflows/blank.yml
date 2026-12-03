@@ -44,6 +44,7 @@ jobs:
           ベースカーネル: ${{ steps.kernel.outputs.kernel_version }}
           Mesa バージョン: ${{ steps.mesa.outputs.release_mesa_info }}
           EOF
+          sudo chown -R runner:runner ./images/build-info.txt
 
       - name: Upload a disk image
         uses: actions/upload-artifact@v4
