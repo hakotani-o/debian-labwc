@@ -15,7 +15,7 @@ sudo apt-get install debian-archive-keyring
 #	sudo ./build_kernel_env.sh orangepi-5-rk3588s_defconfig $Uri $suite u-boot
 	sudo ./mesa-build-env.sh arm64 upstream $Uri $suite
 	echo "########################## ROOTFS START ############################"
-	sudo ./build_deb_pkg.sh arm64
+	sudo ./build_deb_pkg.sh arm64 $Uri $suite
 	sudo ./rootfs-bootstrap.sh arm64 $Uri $suite
 	echo "########################## ROOTFS END ############################"
 	sudo ./disk_image.sh arm64 orangepi-5 rk3588s-orangepi-5
