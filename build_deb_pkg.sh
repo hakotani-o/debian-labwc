@@ -7,8 +7,8 @@ if [ "$(id -u)" -ne 0 ]; then
     echo "Please run as root"
     exit 1
 fi
-suite=resolute
-Uri="http://ftp.udx.icscoe.jp/Linux/ubuntu-ports/"
+suite=$3
+Uri=$2
 #Uri="http://ports.ubuntu.com/ubuntu-ports
 # ディスクイメージを作成するために必要なツールをインストール
 sudo apt-get update && sudo apt-get -y install  debootstrap systemd-container 
