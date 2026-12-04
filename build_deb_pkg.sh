@@ -39,22 +39,22 @@ echo "nameserver 8.8.4.4" >> $1/etc/resolv.conf
 
 #sources.list setup
 rm $1/etc/hostname
-echo "ubuntu-desktop" > $1/etc/hostname
+echo "debian-desktop" > $1/etc/hostname
 {
 echo "Types: deb"
 echo "URIs: $Uri"
 echo "Suites: $suite $suite-updates $suite-backports"
-echo "Components: main universe restricted multiverse"
-echo "Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg"
+echo "Components: main contrib non-free non-free-firmware"
+echo "Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg"
 echo ""
 echo "## Ubuntu security updates. Aside from URIs and Suites,"
 echo "## this should mirror your choices in the previous section."
 echo "Types: deb"
-echo "URIs: $Uri"
+echo "URIs: http://security.debian.org"
 echo "Suites: $suite-security"
-echo "Components: main universe restricted multiverse"
-echo "Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg"
-} > $1/etc/apt/sources.list.d/ubuntu.sources
+echo "Components: main contrib non-free non-free-firmware"
+echo "Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg"
+} > $1/etc/apt/sources.list.d/debian.sources
 rm -f $1/etc/apt/sources.list
 
 echo "\n##################	systemd-nspawn	START	#######################\n"
