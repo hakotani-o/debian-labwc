@@ -93,7 +93,7 @@ systemd-nspawn -D $1 \
   pipewire pipewire-audio wireplumber pavucontrol \
   chrony fonts-noto-cjk grub-efi-arm64 openssh-client \
 initramfs-tools vim cloud-guest-utils e2fsprogs sudo zenity apt-utils task-japanese locales firmware-linux alsa-utils rsyslog vim libllvm22 \
-fonts-font-awesome fonts-nerd-symbols grim slurp fcitx5 fcitx5-mozc network-manager
+fonts-font-awesome fonts-nerd-symbols grim slurp fcitx5 fcitx5-mozc network-manager　network-manager-applet
 #firefox-esr-l10n-ja thunderbird-l10n-ja  task-gnome-desktop
 
 #systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 /bin/bash -c "apt-get install -y gstreamer1.0-plugins-bad gstreamer1.0-plugins-good gstreamer1.0-tools clapper mpv vulkan-tools mesa-utils"
