@@ -62,7 +62,7 @@ fdisk bc debhelper python3-pyelftools \
 swig libfdt-dev libpython3-dev \
 git fakeroot build-essential libncurses-dev \
 libelf-dev libgnutls28-dev libdw-dev wget sudo
-#python-is-python3 python3-pkg-resources python3-setuptools-whl 
+#python-is-python3 python3-pkg-resources 
 
 echo "\n##################      systemd-nspawn  END     #######################\n"
 

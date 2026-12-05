@@ -59,18 +59,18 @@ rm -f $1/etc/apt/sources.list
 
 echo "\n##################	systemd-nspawn	START	#######################\n"
 
-systemd-nspawn -D $1 --resolv-conf=replace-host -E DEBIAN_FRONTEND=noninteractive --as-pid2 sudo apt-get clean
-systemd-nspawn -D $1 --resolv-conf=replace-host -E DEBIAN_FRONTEND=noninteractive --as-pid2 sudo apt-get update
-systemd-nspawn -D $1 --resolv-conf=replace-host -E DEBIAN_FRONTEND=noninteractive --as-pid2 sudo apt-get -y upgrade
-systemd-nspawn -D $1 --resolv-conf=replace-host -E DEBIAN_FRONTEND=noninteractive --as-pid2 sudo apt-get -y dist-upgrade
-systemd-nspawn -D $1 --resolv-conf=replace-host -E DEBIAN_FRONTEND=noninteractive --as-pid2 sudo apt-get -y install build-essential \
+systemd-nspawn -D $1 --resolv-conf=replace-host -E DEBIAN_FRONTEND=noninteractive --as-pid2 apt-get clean
+systemd-nspawn -D $1 --resolv-conf=replace-host -E DEBIAN_FRONTEND=noninteractive --as-pid2 apt-get update
+systemd-nspawn -D $1 --resolv-conf=replace-host -E DEBIAN_FRONTEND=noninteractive --as-pid2 apt-get -y upgrade
+systemd-nspawn -D $1 --resolv-conf=replace-host -E DEBIAN_FRONTEND=noninteractive --as-pid2 apt-get -y dist-upgrade
+systemd-nspawn -D $1 --resolv-conf=replace-host -E DEBIAN_FRONTEND=noninteractive --as-pid2 apt-get -y install build-essential \
 flex libssl-dev bc rsync kmod cpio xz-utils fakeroot python3 bison \
-python-is-python3 debhelper python3-pyelftools python3-setuptools \
-python3-pkg-resources swig libfdt-dev libpython3-dev \
-git fakeroot libssl-dev libelf-dev libgnutls28-dev 
+python-is-python3 debhelper python3-pyelftools \
+swig libfdt-dev libpython3-dev \
+git fakeroot libssl-dev libelf-dev libgnutls28-dev sudo
 
 
-#systemd-nspawn -D $1 --resolv-conf=replace-host -E DEBIAN_FRONTEND=noninteractive --as-pid2 sudo apt-get -y install meson ninja-build pkgconf pkgconf-bin python3-mako \
+#systemd-nspawn -D $1 --resolv-conf=replace-host -E DEBIAN_FRONTEND=noninteractive --as-pid2 apt-get -y install meson ninja-build pkgconf pkgconf-bin python3-mako sudo
 #libunwind-dev
 
 
