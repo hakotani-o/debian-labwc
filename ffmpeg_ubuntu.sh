@@ -57,6 +57,8 @@ sudo chown -R "$USER":"$USER" /opt/v4l2player
 make -j"$(nproc)"
 make checkheaders
 make install
+# 2026-12-05 add cp -r
+cp -r /opt/v4l2player/include /usr/include
 export LD_LIBRARY_PATH=/opt/v4l2player/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
 
 /opt/v4l2player/bin/ffmpeg -version
