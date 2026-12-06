@@ -28,11 +28,11 @@ apt install -y \
   libegl1-mesa-dev libgles2-mesa-dev libgbm-dev libvulkan-dev \
   libwayland-dev wayland-protocols libxkbcommon-dev \
   libass-dev libasound2-dev libpulse-dev libpipewire-0.3-dev \
-  libuchardet-dev libarchive-dev libjpeg-dev liblcms2-dev \
+  libuchardet-dev libarchive-dev liblcms2-dev \
   liblua5.2-dev libcurl4-openssl-dev \
   zlib1g-dev libbz2-dev liblzma-dev \
   glslang-dev glslang-tools devscripts dpkg-dev fakeroot wget equivs \
-  python3-glad libssl-dev sudo
+  python3-glad libssl-dev
 
 # AI Support
 #ENV DEBIAN_FRONTEND=noninteractive
@@ -57,8 +57,8 @@ apt-get install -y --no-install-recommends \
 
 cd ffmpeg-v4l2request
 
-sudo mkdir -p /opt/v4l2player
-sudo chown -R "$USER":"$USER" /opt/v4l2player
+mkdir -p /opt/v4l2player
+chown -R "$USER":"$USER" /opt/v4l2player
 
 ./configure \
   --prefix=/opt/v4l2player \
@@ -207,8 +207,8 @@ export LD_LIBRARY_PATH=/opt/v4l2player/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
         -Dv4l2request='enabled' \
         \
         -Dandroid-media-ndk='disabled' \
-        -Dcuda-hwaccel='enabled' \
-        -Dcuda-interop='enabled' \
+        -Dcuda-hwaccel='disabled' \
+        -Dcuda-interop='disabled' \
         -Dd3d-hwaccel='disabled' \
         -Dd3d9-hwaccel='disabled' \
         -Dgl-dxinterop-d3d9='disabled' \
@@ -228,7 +228,7 @@ export LD_LIBRARY_PATH=/opt/v4l2player/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
         \
         -Dhtml-build='disabled' \
         -Dmanpage-build='enabled' \
-        -Dpdf-build='disabled'
+        -Dpdf-build='disabled' 
 
 ninja -C build
 
