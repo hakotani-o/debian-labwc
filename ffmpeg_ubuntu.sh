@@ -20,8 +20,8 @@ git clone \
   ffmpeg-v4l2request
 
 # 2. 依存関係のインストールと、公式ソースコードのダウンロード
-sudo apt update
-sudo apt install -y \
+apt update
+apt install -y \
   build-essential git pkg-config meson ninja-build python3 python3-jinja2 \
   linux-libc-dev v4l-utils media-types \
   libdrm-dev libudev-dev libdisplay-info-dev \
@@ -32,16 +32,16 @@ sudo apt install -y \
   liblua5.2-dev libcurl4-openssl-dev \
   zlib1g-dev libbz2-dev liblzma-dev \
   glslang-dev glslang-tools devscripts dpkg-dev fakeroot wget equivs \
-  python3-glad libssl-dev
+  python3-glad libssl-dev sudo
 
 # AI Support
 #ENV DEBIAN_FRONTEND=noninteractive
 
-sudo apt-get install -y --no-install-recommends \
+apt-get install -y --no-install-recommends \
     meson ninja-build pkg-config python3-docutils ca-certificates debhelper \
     devscripts fakeroot \
-    libasound2-dev ibjack-jackd2-dev libpipewire-0.3-dev libpulse-dev \
-    libsdl2-devlibsndio-dev libopenal-dev \
+    libasound2-dev libjack-jackd2-dev libpipewire-0.3-dev libpulse-dev \
+    libsdl2-dev libsndio-dev libopenal-dev \
     libdrm-dev libgbm-dev libegl-dev libgl-dev libgles-dev libvulkan-dev \
     libplacebo-dev libdisplay-info-dev libva-dev libvdpau-dev libwayland-dev \
     wayland-protocols libx11-dev libxext-dev libxfixes-dev libxkbcommon-dev \
@@ -49,7 +49,9 @@ sudo apt-get install -y --no-install-recommends \
     libarchive-dev libass-dev libbluray-dev libcaca-dev libcdio-dev \
     libcdio-paranoia-dev libdvdnav-dev libjpeg-dev liblcms2-dev \
     librubberband-dev libsixel-dev libuchardet-dev libzimg-dev zlib1g-dev \
-    liblua5.2-dev libmujs-dev libvapoursynth-dev ladspa-sdk 
+    liblua5.2-dev libmujs-dev ladspa-sdk 
+#libvapoursynth-dev 
+    
 #    && rm -rf /var/lib/apt/lists/*
 
 
