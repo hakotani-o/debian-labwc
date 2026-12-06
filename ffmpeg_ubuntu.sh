@@ -35,9 +35,7 @@ sudo apt install -y \
   python3-glad libssl-dev
 
 # AI Support
-FROM --platform=linux/arm64 debian:forky-slim
-
-ENV DEBIAN_FRONTEND=noninteractive
+#ENV DEBIAN_FRONTEND=noninteractive
 
 sudo apt-get install -y --no-install-recommends \
     # ビルド基本ツール・パッケージ化ツール
