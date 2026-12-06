@@ -34,6 +34,32 @@ sudo apt install -y \
   glslang-dev glslang-tools devscripts dpkg-dev fakeroot wget equivs \
   python3-glad libssl-dev
 
+# AI Support
+FROM --platform=linux/arm64 debian:forky-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+sudo apt-get install -y --no-install-recommends \
+    # ビルド基本ツール・パッケージ化ツール
+    meson ninja-build pkg-config python3-docutils ca-certificates debhelper \
+    devscripts fakeroot \
+    # 音声・出力デバイス
+    libasound2-dev ibjack-jackd2-dev libpipewire-0.3-dev libpulse-dev \
+    libsdl2-devlibsndio-dev libopenal-dev \
+    # 映像・GPU・ディスプレイ・Wayland / X11 (RK3588 DRM/GBM/GLES/Vulkan対応)
+    libdrm-dev libgbm-dev libegl-dev libgl-dev libgles-dev libvulkan-dev \
+    libplacebo-dev libdisplay-info-dev libva-dev libvdpau-dev libwayland-dev \
+    wayland-protocols libx11-dev libxext-dev libxfixes-dev libxkbcommon-dev \
+    libxpresent-dev libxrandr-dev libxss-dev libxv-dev \
+    # メディア・コーデック・字幕・画像処理
+    libarchive-dev libass-dev libbluray-dev libcaca-dev libcdio-dev \
+    libcdio-paranoia-dev libdvdnav-dev libjpeg-dev liblcms2-dev \
+    librubberband-dev libsixel-dev libuchardet-dev libzimg-dev zlib1g-dev \
+    # スクリプト・フィルタ・プラグイン
+    liblua5.2-dev libmujs-dev libvapoursynth-dev ladspa-sdk 
+#    && rm -rf /var/lib/apt/lists/*
+
+
 cd ffmpeg-v4l2request
 
 sudo mkdir -p /opt/v4l2player
