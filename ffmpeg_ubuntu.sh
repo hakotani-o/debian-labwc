@@ -21,6 +21,7 @@ git clone \
 
 # 2. 依存関係のインストールと、公式ソースコードのダウンロード
 apt update
+apt install -y -f /kkk/*.deb
 apt install -y \
   build-essential git pkg-config meson ninja-build python3 python3-jinja2 \
   linux-libc-dev v4l-utils media-types \
@@ -243,7 +244,7 @@ cp -r /opt .
 mkdir DEBIAN
 cat << 'EOF' > DEBIAN/control
 Package: v4L2-request-ffmpeg-mpv 
-Version: 1.0.1
+Version: 1.0.2
 Section: utils
 Priority: optional
 Architecture: arm64

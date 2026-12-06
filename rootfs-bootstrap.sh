@@ -96,6 +96,9 @@ initramfs-tools vim cloud-guest-utils e2fsprogs sudo zenity apt-utils task-japan
 fonts-font-awesome fonts-nerd-symbols grim slurp fcitx5 fcitx5-mozc network-manager network-manager-applet
 #firefox-esr-l10n-ja thunderbird-l10n-ja  task-gnome-desktop
 
+systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 /bin/bash -c "apt-get install -y liblua5.2 libmujs-dev libsdl2-2.0-0 libopenal1 libsixel-bin libva-wayland2"
+
+
 #systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 /bin/bash -c "apt-get install -y gstreamer1.0-plugins-bad gstreamer1.0-plugins-good gstreamer1.0-tools clapper mpv vulkan-tools mesa-utils"
 
 systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 apt-get -y purge cloud-init flash-kernel fwupd nano grub-efi-arm64
@@ -117,8 +120,7 @@ tar zxf env.tar.gz -C $1/etc/skel/
 
 # kernel
 # kernel
-mkdir $1/kkk && cp overlay/*.deb $1/kkk && rm -f $1/kkk/libdrm-dev_*.deb $1/kkk/libegl1-mesa-dev_*.deb $1/kkk/libgbm-dev_*.deb && \
-rm -f $1/kkk/libgl1-mesa-dev_*.deb $1/kkk/libgles2-mesa-dev_*.deb $1/kkk/mesa-common-dev_*.deb && \
+mkdir $1/kkk && cp overlay/*.deb $1/kkk && \
 rm -f $1/kkk/mesa-opencl-icd_*.deb $1/kkk/mesa-teflon-delegate_*.deb $1/kkk/mesa-drm-shim_*.deb && \
 rm -f $1/kkk/libdrm-tests_*.deb && cp -r kernel $1/kkk
 
