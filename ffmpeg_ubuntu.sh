@@ -83,15 +83,131 @@ git -C subprojects/libplacebo checkout 22ee762e8e0890fc54068beb670310f0edce7263
 export PKG_CONFIG_PATH=/opt/v4l2player/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}
 export LD_LIBRARY_PATH=/opt/v4l2player/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
 
-meson setup build \
-  --prefix=/opt/v4l2player \
-  --libdir=lib \
-  --buildtype=release \
-  -Dv4l2request=enabled \
-  -Dwayland=enabled \
-  -Ddmabuf-wayland=enabled \
-  -Ddrm=enabled \
-  -Dmanpage-build=disabled
+#meson setup build \
+#  --prefix=/opt/v4l2player \
+#  --libdir=lib \
+#  --buildtype=release \
+#  -Dv4l2request=enabled \
+#  -Dwayland=enabled \
+#  -Ddmabuf-wayland=enabled \
+#  -Ddrm=enabled \
+#  -Dmanpage-build=disabled
+
+    meson setup build \
+        --prefix="/opt/v4l2player" \
+        --libdir=lib \
+        --buildtype=release \
+        -Dgpl='true' \
+        -Dcplayer='true' \
+        -Dlibmpv='true' \
+        -Dbuild-date='false' \
+        -Dtests='false' \
+        -Dfuzzers='false' \
+        \
+        -Dcdda='enabled' \
+        -Dcplugins='enabled' \
+        -Ddvbin='enabled' \
+        -Ddvdnav='enabled' \
+        -Diconv='enabled' \
+        -Djavascript='enabled' \
+        -Dlcms2='enabled' \
+        -Dlibarchive='enabled' \
+        -Dlibavdevice='enabled' \
+        -Dlibbluray='enabled' \
+        -Dlua='auto' \
+        \
+        -Dpthread-debug='disabled' \
+        -Drubberband='enabled' \
+        -Dsdl2-gamepad='enabled' \
+        -Dsubrandr='disabled' \
+        -Duchardet='enabled' \
+        -Duwp='disabled' \
+        -Dvapoursynth='enabled' \
+        -Dvector='enabled' \
+        -Dwin32-threads='disabled' \
+        -Dx11-clipboard='enabled' \
+        -Dzimg='enabled' \
+        -Dzlib='enabled' \
+        \
+        -Dalsa='enabled' \
+        -Daudiounit='disabled' \
+        -Dcoreaudio='disabled' \
+        -Davfoundation='disabled' \
+        -Djack='enabled' \
+        -Dopenal='enabled' \
+        -Daudiotrack='disabled' \
+        -Daaudio='disabled' \
+        -Dopensles='disabled' \
+        -Doss-audio='disabled' \
+        -Dpipewire='enabled' \
+        -Dpulse='enabled' \
+        -Dsdl2-audio='enabled' \
+        -Dsndio='enabled' \
+        -Dwasapi='disabled' \
+        \
+        -Damf='disabled' \
+        -Dcaca='enabled' \
+        -Dcocoa='disabled' \
+        -Dd3d11='disabled' \
+        -Ddirect3d='disabled' \
+        -Ddmabuf-wayland='enabled' \
+        -Ddrm='enabled' \
+        -Degl='enabled' \
+        -Degl-android='disabled' \
+        -Degl-angle='disabled' \
+        -Degl-angle-lib='disabled' \
+        -Degl-angle-win32='disabled' \
+        -Degl-drm='enabled' \
+        -Degl-wayland='enabled' \
+        -Degl-x11='enabled' \
+        -Dgbm='enabled' \
+        -Dgl='enabled' \
+        -Dgl-cocoa='disabled' \
+        -Dgl-dxinterop='disabled' \
+        -Dgl-win32='disabled' \
+        -Dgl-x11='enabled' \
+        -Djpeg='enabled' \
+        -Dsdl2-video='enabled' \
+        -Dshaderc='disabled' \
+        -Dsixel='enabled' \
+        -Dspirv-cross='disabled' \
+        -Dplain-gl='enabled' \
+        -Dvdpau='enabled' \
+        -Dvdpau-gl-x11='enabled' \
+        -Dvaapi='enabled' \
+        -Dvaapi-drm='enabled' \
+        -Dvaapi-wayland='enabled' \
+        -Dvaapi-win32='disabled' \
+        -Dvaapi-x11='enabled' \
+        -Dvulkan='enabled' \
+        -Dwayland='enabled' \
+        -Dx11='enabled' \
+        -Dxv='enabled' \
+        -Dv4l2request='enabled' \
+        \
+        -Dandroid-media-ndk='disabled' \
+        -Dcuda-hwaccel='enabled' \
+        -Dcuda-interop='enabled' \
+        -Dd3d-hwaccel='disabled' \
+        -Dd3d9-hwaccel='disabled' \
+        -Dgl-dxinterop-d3d9='disabled' \
+        -Dios-gl='disabled' \
+        -Dvideotoolbox-gl='disabled' \
+        -Dvideotoolbox-pl='disabled' \
+        \
+        -Dmacos-10-15-4-features='disabled' \
+        -Dmacos-11-features='disabled' \
+        -Dmacos-11-3-features='disabled' \
+        -Dmacos-12-features='disabled' \
+        -Dmacos-cocoa-cb='disabled' \
+        -Dmacos-media-player='disabled' \
+        -Dmacos-touchbar='disabled' \
+        -Dswift-build='disabled' \
+        -Dswift-flags='disabled' \
+        \
+        -Dhtml-build='disabled' \
+        -Dmanpage-build='enabled' \
+        -Dpdf-build='disabled'
 
 ninja -C build
 
