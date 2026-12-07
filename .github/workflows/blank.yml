@@ -55,6 +55,6 @@ jobs:
           path: |
             ./images/*
             ./kernel/*
-            ./overlay/v4l2-request-ffmpeg-mpv_1.0.1_arm64.deb
+            ./overlay/.deb
           retention-days: 30
           if-no-files-found: error
