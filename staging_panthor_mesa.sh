@@ -78,7 +78,7 @@ mesa_version="$(cat VERSION)"
 echo "mesa_version=$mesa_version"
 
 # changelog の更新（1回のみ）
-dch -b --newversion "${mesa_version}-1ubuntu1+panthor1" \
+dch -b --newversion "${mesa_version}-2" \
     --distribution resolute \
     --force-distribution \
     "Custom Panthor-only build without heavy dependencies"
