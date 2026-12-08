@@ -14,14 +14,14 @@ export DEB_CXXFLAGS_APPEND="-O2 -mcpu=cortex-a76.cortex-a55+crypto+dotprod+nosve
 
 # 最新 ffmpeg ソース（例: GitHubからcloneしたもの）
 git clone \
-  --branch rk3588-hevc-rps-controls \
+#  --branch rk3588-hevc-rps-controls \
+  --branch rk3588-v4l2request-master-20260815 \
   --single-branch \
   https://github.com/ryanfitz/FFmpeg.git \
   ffmpeg-v4l2request
 
 # 2. 依存関係のインストールと、公式ソースコードのダウンロード
 apt update
-apt install -y -f /kkk/*.deb
 apt install -y \
   build-essential git pkg-config meson ninja-build python3 python3-jinja2 \
   linux-libc-dev v4l-utils media-types \
@@ -53,7 +53,6 @@ apt-get install -y --no-install-recommends \
     liblua5.2-dev libmujs-dev ladspa-sdk 
 #libvapoursynth-dev 
     
-#    && rm -rf /var/lib/apt/lists/*
 
 
 cd ffmpeg-v4l2request
