@@ -14,8 +14,7 @@ export DEB_CXXFLAGS_APPEND="-O2 -mcpu=cortex-a76.cortex-a55+crypto+dotprod+nosve
 
 # 最新 ffmpeg ソース（例: GitHubからcloneしたもの）
 git clone \
-#  --branch rk3588-hevc-rps-controls \
-  --branch rk3588-v4l2request-master-20260815 \
+  --branch rk3588-hevc-rps-controls \
   --single-branch \
   https://github.com/ryanfitz/FFmpeg.git \
   ffmpeg-v4l2request
