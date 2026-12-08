@@ -77,6 +77,7 @@ systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 apt-get update
 systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 apt-get -y upgrade
 systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 apt-get update
 systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 apt-get -y dist-upgrade
+
 # もし他のパッケージでも同じように止まった場合は同じパターンで：
 # echo 'パッケージ名 パッケージ名/質問キー boolean false' | debconf-set-selections
 systemd-nspawn -D $1 \
@@ -86,17 +87,18 @@ systemd-nspawn -D $1 \
   --setenv=DEBCONF_NONINTERACTIVE_SEEN=true \
   apt-get -y install sddm \
   labwc waybar \
-  lxqt-core lxqt-wayland-session lxqt-config lxqt-policykit lxqt-notificationd \
+  lxqt-core lxqt-wayland-session lxqt-config lxqt-policykit \
+  lxqt-notificationd lxqt-runner lxqt-session lxqt-themes \
   pcmanfm-qt qterminal \
   qt6-wayland xdg-desktop-portal-wlr \
-  mesa-vulkan-drivers libgl1-mesa-dri \
   pipewire pipewire-audio wireplumber pavucontrol \
   chrony fonts-noto-cjk grub-efi-arm64 openssh-client \
 initramfs-tools vim cloud-guest-utils e2fsprogs sudo zenity apt-utils task-japanese locales firmware-linux alsa-utils rsyslog vim libllvm22 \
 fonts-font-awesome fonts-nerd-symbols grim slurp fcitx5 fcitx5-mozc network-manager network-manager-applet
+#  mesa-vulkan-drivers libgl1-mesa-dri \
 #firefox-esr-l10n-ja thunderbird-l10n-ja  task-gnome-desktop
 
-systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 /bin/bash -c "apt-get install -y liblua5.2 libmujs-dev libsdl2-2.0-0 libopenal1 libsixel-bin libva-wayland2"
+systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 /bin/bash -c "apt-get install -y liblua5.2 libmujs-dev libsdl2-2.0-0 libopenal1 libsixel-bin libva-wayland2 libpciaccess-dev libegl-dev libglvnd-dev libgles-dev libx11-dev libglx-dev libdrm-dev"
 
 
 #systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 /bin/bash -c "apt-get install -y gstreamer1.0-plugins-bad gstreamer1.0-plugins-good gstreamer1.0-tools clapper mpv vulkan-tools mesa-utils"
@@ -117,21 +119,18 @@ sed -i 's/%sudo ALL=(ALL:ALL) ALL/%sudo ALL=(ALL:ALL) NOPASSWD: ALL/' $1/etc/sud
 ./ai-wayland.sh $1
 
 tar zxf env.tar.gz -C $1/etc/skel/
+echo "set mouse=" ./mnt/etc/skel/
 
 # kernel
 # kernel
 mkdir $1/kkk && cp overlay/*.deb $1/kkk && \
-rm -f $1/kkk/mesa-opencl-icd_*.deb $1/kkk/mesa-teflon-delegate_*.deb $1/kkk/mesa-drm-shim_*.deb && \
-rm -f $1/kkk/libdrm-tests_*.deb && cp -r kernel $1/kkk
-
-echo "PATH=/opt/v4l2player/bin:$PATH" >> $1/etc/environment
-echo "LD_LIBRARY_PATH=/opt/v4l2player/lib:$LD_LIBRARY_PATH" >> $1/etc/environment
-
+cp -r kernel $1/kkk
 
 systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 /bin/bash -c "apt-get -y purge \$(dpkg --list | grep -Ei 'linux-image|linux-headers|linux-modules|linux-rockchip' | awk '{ print \$2 }')"
 systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 /bin/bash -c "cd kkk && dpkg -i *.deb && dpkg -i kernel/*.deb"
 
 rm -rf $1/kkk
+
 kernel_version="`ls -1 $1/boot/vmlinu?-*|sed 's#-# #g' | awk '{ print $2 }'|head -1`"
 echo "kernel_version=$kernel_version" > overlay/kernel_version
 # install U-Boot
