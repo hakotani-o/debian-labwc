@@ -84,6 +84,7 @@ if [ -n "$SELECTED_KEYMAP" ]; then
     sudo localectl set-x11-keymap "$SELECTED_KEYMAP"
     echo "XKB_DEFAULT_LAYOUT=$SELECTED_KEYMAP" | sudo tee -a /etc/environment
     echo "XKB_DEFAULT_MODEL=pc105" | sudo tee -a /etc/environment
+    sudo sed -i "s/XKB_DEFAULT_LAYOUT=jp/XKB_DEFAULT_LAYOUT=$SELECTED_KEYMAP/" /home/$NEW_USER/.config/labwc/environment
 fi
 
 # ========================================================
@@ -104,6 +105,7 @@ if [ -n "$SELECTED_LANG" ]; then
     sudo sed -i "s/^# *$SELECTED_LANG/$SELECTED_LANG/" /etc/locale.gen
     sudo locale-gen
     sudo update-locale LANG="$SELECTED_LANG"
+    sudo sed -i "s/LANG=ja_JP.UTF-8/LANG=$SELECTED_LANG/" /home/$NEW_USER/.config/labwc/environment
 fi
 
 # ========================================================
@@ -177,7 +179,4 @@ echo "/usr/local/bin/gui-wizard.sh&" > $1/home/setupadmin/.config/labwc/autostar
 echo "ELECTRON_OZONE_PLATFORM_HINT=wayland" >> ./$1/etc/environment
 echo "QT_QPA_PLATFORM=wayland" >> ./$1/etc/environment
 echo "XDG_SESSION_TYPE=wayland" >> ./$1/etc/environment
-
-sed -i '$a NoDisplay=true' ./$1/usr/share/xsessions/lxqt.desktop
-sed -i '$a NoDisplay=true' ./$1//usr/share/wayland-sessions/lxqt-wayland.desktop
 

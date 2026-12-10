@@ -85,20 +85,23 @@ systemd-nspawn -D $1 \
   --as-pid2 \
   --setenv=DEBIAN_FRONTEND=noninteractive \
   --setenv=DEBCONF_NONINTERACTIVE_SEEN=true \
-  apt-get -y install sddm \
-  labwc waybar \
-  lxqt-core lxqt-wayland-session lxqt-config lxqt-policykit \
-  lxqt-notificationd lxqt-runner lxqt-session lxqt-themes \
-  pcmanfm-qt qterminal \
+  apt-get -y install sddm labwc waybar pcmanfm-qt qterminal \
   qt6-wayland xdg-desktop-portal-wlr \
   pipewire pipewire-audio wireplumber pavucontrol \
   chrony fonts-noto-cjk grub-efi-arm64 openssh-client \
-initramfs-tools vim cloud-guest-utils e2fsprogs sudo zenity apt-utils task-japanese locales firmware-linux alsa-utils rsyslog vim libllvm22 \
-fonts-font-awesome fonts-nerd-symbols grim slurp fcitx5 fcitx5-mozc network-manager network-manager-applet
+initramfs-tools vim cloud-guest-utils e2fsprogs sudo zenity apt-utils \
+task-japanese locales firmware-linux alsa-utils rsyslog vim libllvm22 \
+fonts-font-awesome fonts-nerd-symbols grim slurp fcitx5 fcitx5-mozc \
+network-manager network-manager-applet \
+adwaita-icon-theme adwaita-icon-theme-legacy oxygen-icon-theme
+
+#  lxqt-core lxqt-wayland-session lxqt-config lxqt-policykit lxqt-notificationd \
 #  mesa-vulkan-drivers libgl1-mesa-dri \
 #firefox-esr-l10n-ja thunderbird-l10n-ja  task-gnome-desktop
 
-systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 /bin/bash -c "apt-get install -y liblua5.2 libmujs-dev libsdl2-2.0-0 libopenal1 libsixel-bin libva-wayland2 libpciaccess-dev libegl-dev libglvnd-dev libgles-dev libx11-dev libglx-dev libdrm-dev"
+# FFmpeg need
+systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 /bin/bash -c "apt-get install -y liblua5.2 libmujs-dev libsdl2-2.0-0 libopenal1 libsixel-bin libva-wayland2"
+# libpciaccess-dev libegl-dev libglvnd-dev libgles-dev libx11-dev libglx-dev libdrm-dev"
 
 
 #systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 /bin/bash -c "apt-get install -y gstreamer1.0-plugins-bad gstreamer1.0-plugins-good gstreamer1.0-tools clapper mpv vulkan-tools mesa-utils"
@@ -119,7 +122,7 @@ sed -i 's/%sudo ALL=(ALL:ALL) ALL/%sudo ALL=(ALL:ALL) NOPASSWD: ALL/' $1/etc/sud
 ./ai-wayland.sh $1
 
 tar zxf env.tar.gz -C $1/etc/skel/
-echo "set mouse=" ./mnt/etc/skel/
+echo "set mouse=" > $1/etc/skel/.vimrc
 
 # kernel
 # kernel
