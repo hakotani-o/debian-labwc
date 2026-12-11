@@ -14,6 +14,10 @@ git clone --depth 1 https://github.com/torvalds/linux.git -b v7.4-rc6
 
 cd linux
 
+patch -p1 -i /aa.txt || true
+patch -p1 -i /bb.txt || true
+patch -p1 -i /cc.txt || true
+
 cp /my-add.txt .
 wget https://raw.githubusercontent.com/archlinuxarm/PKGBUILDs/refs/heads/master/core/linux-aarch64/config
 
