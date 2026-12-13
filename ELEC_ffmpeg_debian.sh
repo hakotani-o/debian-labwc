@@ -51,7 +51,7 @@ apt install -y \
   libwayland-dev wayland-protocols libxkbcommon-dev \
   libass-dev libasound2-dev libpulse-dev libpipewire-0.3-dev \
   libuchardet-dev libarchive-dev liblcms2-dev \
-  liblua5.2-dev libcurl4-openssl-dev \
+  liblua5.2-dev gnutls-bin libgnutls28-dev \
   zlib1g-dev libbz2-dev liblzma-dev \
   glslang-dev glslang-tools devscripts dpkg-dev fakeroot wget equivs \
   python3-glad libssl-dev
@@ -72,11 +72,42 @@ apt-get install -y --no-install-recommends \
     libcdio-paranoia-dev libdvdnav-dev libjpeg-dev liblcms2-dev \
     librubberband-dev libsixel-dev libuchardet-dev libzimg-dev zlib1g-dev \
     liblua5.2-dev libmujs-dev ladspa-sdk 
-#libvapoursynth-dev 
-    
+
+# debian sid ffmpeg source package
+apt-get install -y clang glslang-tools flite1-dev ladspa-sdk \
+    libaom-dev libaribb24-dev libass-dev libbluray-dev \
+    libbs2b-dev libbz2-dev libcdio-paranoia-dev libchromaprint-dev \
+    libcodec2-dev libcurl4-gnutls-dev libdav1d-dev libdvdnav-dev \
+    libdvdread-dev libdc1394-dev libdrm-dev libfontconfig-dev \
+    libfreetype-dev libfribidi-dev libgme-dev libgnutls28-dev \
+    libgsm1-dev libharfbuzz-dev libiec61883-dev libavc1394-dev \
+    libjack-jackd2-dev libjxl-dev liblilv-dev liblzma-dev libmp3lame-dev \
+    libmysofa-dev libopenal-dev libopencore-amrnb-dev libopencore-amrwb-dev \
+    libopenjp2-7-dev libopenmpt-dev libopus-dev libplacebo-dev libpulse-dev \
+    librabbitmq-dev librav1e-dev librist-dev librubberband-dev librsvg2-dev \
+    libsctp-dev libsdl2-dev libshine-dev libsmbclient-dev libsnappy-dev \
+    libsoxr-dev libspeex-dev libsrt-gnutls-dev libssh-dev libsvtav1enc-dev \
+    libtesseract-dev libtheora-dev libtwolame-dev libva-dev libvdpau-dev \
+    libvidstab-dev libvo-amrwbenc-dev libvorbis-dev libvpx-dev libvulkan-dev \
+    libwebp-dev libx264-dev libx265-dev libxcb-shape0-dev libxcb-shm0-dev \
+    libxcb-xfixes0-dev libxml2-dev libxv-dev libxvidcore-dev libzimg-dev \
+    libzmq3-dev libzvbi-dev ocl-icd-opencl-dev pkgconf spirv-headers texinfo \
+    nasm zlib1g-dev cleancss doxygen node-less tree
+#libvapoursynth-dev frei0r-plugins-dev frei0r-plugins 
 
 
-
+# debian sid mpv source package
+apt-get install -y libarchive-dev libasound2-dev libass-dev libavcodec-dev \
+    libavdevice-dev libavfilter-dev libavformat-dev libavutil-dev \
+    libbluray-dev libcdio-dev libcdio-paranoia-dev libcurl4-gnutls-dev \
+    libdisplay-info-dev libdrm-dev libdvdnav-dev libdvdread-dev libegl-dev \
+    libgbm-dev libgl-dev libjack-dev libjpeg-dev liblcms2-dev \
+    libluajit-5.1-dev liblua5.2-dev libmujs-dev libpipewire-0.3-dev \
+    libplacebo-dev libpulse-dev librubberband-dev libsixel-dev libsndio-dev \
+    libswscale-dev libuchardet-dev libva-dev libvdpau-dev libvulkan-dev \
+    libwayland-dev libx11-dev libxinerama-dev libxkbcommon-dev \
+    libxpresent-dev libxrandr-dev libxss-dev libxv-dev libzimg-dev meson \
+    ninja-build python3-docutils wayland-protocols zlib1g-dev
 
 mkdir -p /opt/v4l2player
 chown -R "$USER":"$USER" /opt/v4l2player
@@ -96,7 +127,9 @@ chown -R "$USER":"$USER" /opt/v4l2player
   --disable-debug \
   --disable-nvdec \
   --disable-nvenc \
-  --enable-openssl
+  --enable-gnutls \
+--extra-ldflags="-Wl,-rpath,/opt/v4l2player/lib"
+
 
 make -j"$(nproc)"
 make checkheaders
@@ -251,7 +284,9 @@ export LD_LIBRARY_PATH=/opt/v4l2player/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
         \
         -Dhtml-build='disabled' \
         -Dmanpage-build='enabled' \
-        -Dpdf-build='disabled' 
+        -Dpdf-build='disabled' \
+-Dc_link_args="-Wl,-rpath,/opt/v4l2player/lib"
+
 
 ninja -C build
 
@@ -263,9 +298,36 @@ meson install -C build
 
 cd /pkg
 cp -r /opt .
-mkdir DEBIAN
+
+mkdir -p DEBIAN && touch DEBIAN/control
+mkdir -p debian && touch debian/control
+touch DEBIAN/control
+touch debian/control
+
+# 1. 自前ビルドした .so ファイルから shlibs.local を自動生成する
+# (objdump で SONAME を抜き出し、自パッケージ名 "v4l2request-ffmpeg-mpv-debian-forky" に紐付ける)
+: > debian/shlibs.local
+for so in ./opt/v4l2player/lib/*.so*; do
+  # 実体ファイルのみ対象（シンボリックリンクは除外）
+  if [ -f "$so" ] && [ ! -L "$so" ]; then
+    soname=$(objdump -p "$so" | awk '/SONAME/ {print $2}')
+    if [ -n "$soname" ]; then
+      # 例: libavcodec.so.63 -> libavcodec 63 v4l2request-ffmpeg-mpv-debian-forky
+      libname=$(echo "$soname" | sed -E 's/\.so\..*$//')
+      libver=$(echo "$soname" | sed -E 's/^.*\.so\.//')
+      echo "$libname $libver v4l2request-ffmpeg-mpv-debian-forky" >> debian/shlibs.local
+    fi
+  fi
+done
+
+# -l で自前のlibディレクトリを指定し、binとlib内の全バイナリ・.soを解析
+dpkg-shlibdeps -O -l./opt/v4l2player/lib \
+  ./opt/v4l2player/bin/* \
+  ./opt/v4l2player/lib/*.so* > aaa
+
+
 cat << 'EOF' > DEBIAN/control
-Package: v4L2-request-ffmpeg-mpv 
+Package: v4l2request-ffmpeg-mpv-debian-forky 
 Version: 1.0.3
 Section: utils
 Priority: optional
@@ -273,6 +335,9 @@ Architecture: arm64
 Maintainer: Your Name <you@example.com>
 Description: ffmpeg mpv v4L2-request package
 EOF
+
+sed -i "s/shlibs:Depends=/Depends: /" aaa
+cat aaa >> DEBIAN/control
 
 cd /
 fakeroot dpkg-deb --build pkg /
