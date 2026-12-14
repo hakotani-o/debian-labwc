@@ -75,14 +75,14 @@ git fakeroot libssl-dev libelf-dev libgnutls28-dev sudo
 
 
 
-	cp ffmpeg_ubuntu.sh $1 && chmod +x $1/ffmpeg_ubuntu.sh
+	cp ffmpeg_debian.sh $1 && chmod +x $1/ffmpeg_debian.sh
 
 #mkdir $1/kkk && cp overlay/*.deb $1/kkk && \
 #rm -f $1/kkk/mesa-opencl-icd_*.deb $1/kkk/mesa-teflon-delegate_*.deb $1/kkk/mesa-drm-shim_*.deb && \
 #rm -f $1/kkk/libdrm-tests_*.deb 
 
 
-	systemd-nspawn -D $1 --resolv-conf=replace-host -E DEBIAN_FRONTEND=noninteractive --as-pid2 /ffmpeg_ubuntu.sh
+	systemd-nspawn -D $1 --resolv-conf=replace-host -E DEBIAN_FRONTEND=noninteractive --as-pid2 /ffmpeg_debian.sh
 cp $1/*.deb  overlay
 
 if [ $mem_size -gt 13 ]; then
