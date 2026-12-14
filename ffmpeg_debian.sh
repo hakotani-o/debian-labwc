@@ -52,7 +52,7 @@ apt-get install -y clang glslang-tools flite1-dev ladspa-sdk \
     libcodec2-dev libcurl4-gnutls-dev libdav1d-dev libdvdnav-dev \
     libdvdread-dev libdc1394-dev libdrm-dev libfontconfig-dev \
     libfreetype-dev libfribidi-dev libgme-dev libgnutls28-dev \
-    libgsm1-dev libharfbuzz-dev libiec61883-dev libavc1394-dev \
+    libgsm1-dev libharfbuzz-dev \
     libjack-jackd2-dev libjxl-dev liblilv-dev liblzma-dev libmp3lame-dev \
     libmysofa-dev libopenal-dev libopencore-amrnb-dev libopencore-amrwb-dev \
     libopenjp2-7-dev libopenmpt-dev libopus-dev libplacebo-dev libpulse-dev \
@@ -65,7 +65,7 @@ apt-get install -y clang glslang-tools flite1-dev ladspa-sdk \
     libxcb-xfixes0-dev libxml2-dev libxv-dev libxvidcore-dev libzimg-dev \
     libzmq3-dev libzvbi-dev ocl-icd-opencl-dev pkgconf spirv-headers texinfo \
     nasm zlib1g-dev cleancss doxygen node-less tree
-#libvapoursynth-dev frei0r-plugins-dev frei0r-plugins 
+#libvapoursynth-dev frei0r-plugins-dev frei0r-plugins libiec61883-dev libavc1394-dev 
 
 # debian sid mpv source package
 apt-get install -y libarchive-dev libasound2-dev libass-dev libavcodec-dev \
@@ -121,7 +121,7 @@ chown -R "$USER":"$USER" /opt/v4l2player
     --enable-libfribidi \
     --enable-libgsm \
     --enable-libharfbuzz \
-    --enable-libiec61883 \
+    --disable-libiec61883 \
     --enable-libjack \
     --enable-libjxl \
     --disable-libmodplug \
