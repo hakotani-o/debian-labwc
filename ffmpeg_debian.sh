@@ -217,7 +217,7 @@ export LD_LIBRARY_PATH=/opt/v4l2player/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
         \
         -Dpthread-debug='disabled' \
         -Drubberband='enabled' \
-        -Dsdl2-gamepad='enabled' \
+        -Dsdl2-gamepad='disabled' \
         -Dsubrandr='disabled' \
         -Duchardet='enabled' \
         -Duwp='disabled' \
@@ -240,7 +240,7 @@ export LD_LIBRARY_PATH=/opt/v4l2player/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
         -Doss-audio='disabled' \
         -Dpipewire='enabled' \
         -Dpulse='enabled' \
-        -Dsdl2-audio='enabled' \
+        -Dsdl2-audio='disabled' \
         -Dsndio='enabled' \
         -Dwasapi='disabled' \
         \
