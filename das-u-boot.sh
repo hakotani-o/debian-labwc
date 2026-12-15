@@ -19,8 +19,8 @@ if [ "$IS_ARCH" -eq 0 ]; then
     sudo apt-get update && sudo apt-get -y install build-essential gcc-aarch64-linux-gnu bison \
     debootstrap flex libssl-dev bc rsync kmod cpio xz-utils fakeroot parted \
     udev dosfstools uuid-runtime device-tree-compiler python3 \
-    python-is-python3 fdisk debhelper python3-pyelftools python3-setuptools \
-    python3-pkg-resources swig libfdt-dev libpython3-dev gawk \
+    python-is-python3 fdisk debhelper python3-pyelftools \
+    swig libfdt-dev libpython3-dev gawk \
     git ncurses-dev libelf-dev libgnutls28-dev libdw-dev curl
 else
     # Arch Linux 系
