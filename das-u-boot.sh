@@ -51,13 +51,13 @@ cd arm64
 # ---------------------------------------------------------
 # 0. Arch Linux 用 Python 仮想環境 (venv) の構築
 # ---------------------------------------------------------
-if [ "$IS_ARCH" -eq 1 ]; then
+#if [ "$IS_ARCH" -eq 1 ]; then
     echo "Setting up Python venv for Arch Linux..."
     python -m venv venv
     source "$(pwd)/venv/bin/activate"
     pip install --upgrade pip
     pip install "setuptools<82" pyelftools pylibfdt
-fi
+#fi
 
 
 # ---------------------------------------------------------
@@ -118,8 +118,8 @@ echo 'CONFIG_SYS_SOC="rk3588"' >> "configs/$1"
 sed -i 's/#ifndef CONFIG_XPL_BUILD/#ifndef CONFIG_XPL_BUILD\n\n #define BOOT_TARGETS    "nvme scsi mmc"\n\n/' include/configs/rockchip-common.h
 
 if [ "$IS_ARCH" -eq 0 ]; then
-    make clean "$1"
-    make "${HOST_OPENSSL_FLAGS[@]}" -j$(nproc)
+    make NO_SDL=1 CONFIG_PYLIBFDT=n clean "$1"
+    make NO_SDL=1 CONFIG_PYLIBFDT=n "${HOST_OPENSSL_FLAGS[@]}" -j$(nproc)
 else
     make NO_SDL=1 CONFIG_PYLIBFDT=n clean "$1"
     make NO_SDL=1 CONFIG_PYLIBFDT=n "${HOST_OPENSSL_FLAGS[@]}" -j$(nproc)
