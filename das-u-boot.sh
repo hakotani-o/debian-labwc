@@ -30,17 +30,6 @@ fi
 rm -rf arm64
 mkdir arm64
 
-
-# エラー終了時にも確実にアンマウント・後片付けするためのトラップ設定
-cleanup() {
-    cd "$OLDPWD" 2>/dev/null || true
-    if mountpoint -q arm64; then
-        sudo umount arm64 || true
-    fi
-    rm -rf arm64
-}
-trap cleanup EXIT
-
 cd arm64
 
 # ---------------------------------------------------------
