@@ -30,11 +30,6 @@ fi
 rm -rf arm64
 mkdir arm64
 
-mem_size=$(free --giga | grep Mem | awk '{print $2}')
-if [ "$mem_size" -gt 3 ]; then
-    # OpenSSLとU-Bootを同時にビルドするため、tmpfsを3Gに拡張
-    sudo mount -t tmpfs -o size=3G tmpfs arm64
-fi
 
 # エラー終了時にも確実にアンマウント・後片付けするためのトラップ設定
 cleanup() {
