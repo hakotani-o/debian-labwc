@@ -93,10 +93,10 @@ initramfs-tools vim cloud-guest-utils e2fsprogs sudo zenity apt-utils \
 task-japanese locales firmware-linux alsa-utils rsyslog vim libllvm22 \
 fonts-font-awesome fonts-nerd-symbols grim slurp fcitx5 fcitx5-mozc \
 network-manager network-manager-applet \
-adwaita-icon-theme adwaita-icon-theme-legacy oxygen-icon-theme
-
-#  lxqt-core lxqt-wayland-session lxqt-config lxqt-policykit lxqt-notificationd \
-#  mesa-vulkan-drivers libgl1-mesa-dri \
+adwaita-icon-theme adwaita-icon-theme-legacy oxygen-icon-theme \
+lxqt-core lxqt-wayland-session lxqt-config lxqt-policykit lxqt-notificationd \
+xfce4 xfce4-goodies
+#mesa-vulkan-drivers libgl1-mesa-dri \
 #firefox-esr-l10n-ja thunderbird-l10n-ja  task-gnome-desktop
 
 # FFmpeg need
