@@ -136,9 +136,5 @@ echo "dd if=u-boot-rockchip.bin of=/dev/sdX seek=1 bs=32k conv=fsync"
 cd ../..
 echo "DISK usage"
 df -h arm64
-if [ $mem_size -gt 2 ]; then
-        sudo umount arm64
-        sleep 2
-fi              
-rm -rf arm64
+
 
