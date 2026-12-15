@@ -107,7 +107,7 @@ if [ ! -f "configs/$1" ]; then
 fi
 
 echo 'CONFIG_SYS_SOC="rk3588"' >> "configs/$1"
-#sed -i 's/#ifndef CONFIG_XPL_BUILD/#ifndef CONFIG_XPL_BUILD\n\n #define BOOT_TARGETS    "nvme scsi mmc"\n\n/' include/configs/rockchip-common.h
+sed -i 's/#ifndef CONFIG_XPL_BUILD/#ifndef CONFIG_XPL_BUILD\n\n #define BOOT_TARGETS    "nvme scsi mmc"\n\n/' include/configs/rockchip-common.h
 
     make NO_SDL=1 CONFIG_PYLIBFDT=n clean "$1"
     make NO_SDL=1 CONFIG_PYLIBFDT=n "${HOST_OPENSSL_FLAGS[@]}" -j$(nproc)
