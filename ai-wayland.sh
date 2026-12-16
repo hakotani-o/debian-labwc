@@ -111,8 +111,8 @@ fi
 # ========================================================
 # 5. 後片付けと再起動
 # ========================================================
-sudo sed -i "s/setupadmin/$NEW_USER/" /etc/sddm.conf.d/autologin.conf
-sudo mv /etc/sddm.conf.d/autologin.conf /etc/sddm.conf.d/autologin.conf-if-need
+#sudo sed -i "s/setupadmin/$NEW_USER/" /etc/sddm.conf.d/autologin.conf
+sudo rm /etc/sddm.conf.d/autologin.conf
 sudo cp  /etc/sudoers.d/setupadmin /etc/sudoers.d/$NEW_USER
 sudo rm -rf /home/setupadmin/.config
 sudo systemctl enable setup-cleanup.service
