@@ -16,6 +16,7 @@ fi
 set -x
 #Bootstrap the system
 rm -rf $1
+rm -f overlay/debian.rootfs.tar.gz
 mkdir $1
 chroot_dir=$1
 mem_size=`free --giga|grep Mem|awk '{print $2}'`
@@ -85,22 +86,22 @@ systemd-nspawn -D $1 \
   --as-pid2 \
   --setenv=DEBIAN_FRONTEND=noninteractive \
   --setenv=DEBCONF_NONINTERACTIVE_SEEN=true \
-  apt-get -y install sddm labwc waybar pcmanfm-qt qterminal \
-  qt6-wayland xdg-desktop-portal-wlr \
+  apt-get -y install labwc waybar pcmanfm-qt qterminal \
+  qt6-wayland xdg-desktop-portal-wlr lightdm \
   pipewire pipewire-audio wireplumber pavucontrol \
   chrony fonts-noto-cjk grub-efi-arm64 openssh-client \
 initramfs-tools vim cloud-guest-utils e2fsprogs sudo zenity apt-utils \
 task-japanese locales firmware-linux alsa-utils rsyslog vim libllvm22 \
 fonts-font-awesome fonts-nerd-symbols grim slurp fcitx5 fcitx5-mozc \
-network-manager network-manager-applet python3-secretstorage \
+network-manager network-manager-applet  python3-secretstorage \
 adwaita-icon-theme adwaita-icon-theme-legacy oxygen-icon-theme \
-lxqt-core lxqt-wayland-session lxqt-config lxqt-policykit lxqt-notificationd 
-#xfce4 xfce4-goodies
-#mesa-vulkan-drivers libgl1-mesa-dri \
+  xfce4 xfce4-goodies
+#  lxqt-core lxqt-wayland-session lxqt-config lxqt-policykit lxqt-notificationd 
+#  mesa-vulkan-drivers libgl1-mesa-dri \
 #firefox-esr-l10n-ja thunderbird-l10n-ja  task-gnome-desktop
 
 # FFmpeg need
-systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 /bin/bash -c "apt-get install -y liblua5.2 libmujs-dev libsdl2-2.0-0 libopenal1 libsixel-bin libva-wayland2"
+systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 /bin/bash -c "apt-get install -y liblua5.2 libmujs-dev libsdl2-2.0-0 libopenal1 libsixel-bin libva-wayland2 libarchive13t64"
 # libpciaccess-dev libegl-dev libglvnd-dev libgles-dev libx11-dev libglx-dev libdrm-dev"
 
 
@@ -115,7 +116,8 @@ sed -i 's/#EXTRA_GROUPS=.*/EXTRA_GROUPS="video"/g' $1/etc/adduser.conf
 sed -i 's/#ADD_EXTRA_GROUPS=.*/ADD_EXTRA_GROUPS=1/g' $1/etc/adduser.conf
 
 systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 useradd -m -s /bin/bash setupadmin
-systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 usermod -aG sudo,users,video,adm setupadmin
+systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 groupadd autologin
+systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 usermod -aG sudo,users,video,adm,autologin setupadmin
 echo 'setupadmin ALL=(ALL:ALL) NOPASSWD: ALL' >> $1/etc/sudoers.d/setupadmin
 sed -i 's/%sudo ALL=(ALL:ALL) ALL/%sudo ALL=(ALL:ALL) NOPASSWD: ALL/' $1/etc/sudoers
 
@@ -124,7 +126,6 @@ sed -i 's/%sudo ALL=(ALL:ALL) ALL/%sudo ALL=(ALL:ALL) NOPASSWD: ALL/' $1/etc/sud
 tar zxf env.tar.gz -C $1/etc/skel/
 echo "set mouse=" > $1/etc/skel/.vimrc
 
-# kernel
 # kernel
 mkdir $1/kkk && cp overlay/*.deb $1/kkk && \
 cp -r kernel $1/kkk
@@ -165,6 +166,13 @@ systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 linux-version list
 systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 apt-get -y autoremove
 systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 apt-get  clean
 
+# lightdm greeter-hide-users
+sed -i "s/greeter-hide-users=true/greeter-hide-users=false/" ./$1/usr/share/lightdm/lightdm.conf.d/01_debian.conf
+echo "NoDisplay=true" >>  ./$1/usr/share/xsessions/cinnamon.desktop
+echo "NoDisplay=true" >>  ./$1/usr/share/xsessions/cinnamon2d.desktop
+echo "NoDisplay=true" >>  ./$1/usr/share/xsessions/lxqt.desktop
+echo "NoDisplay=true" >>  ./$1/usr/share/xsessions/xfce.desktop
+echo "NoDisplay=true" >>  ./$1/usr/share/wayland-sessions/cinnamon-wayland.desktop
 
 rm -f wget-log*
 rm -f $1/boot/*.old

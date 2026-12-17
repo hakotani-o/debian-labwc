@@ -121,4 +121,3 @@ cd ../..
 echo "DISK usage"
 df -h arm64
 
-

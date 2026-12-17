@@ -8,13 +8,23 @@ chmod +x ./$1/usr/local/bin/firstboot-growroot.sh
 
 # ① 【SDDM対応】setupadmin の自動ログインを設定
 # SDDMは conf.d 形式で設定を流し込むのがArchの標準で、スマートです
-mkdir -p ./$1/etc/sddm.conf.d
-cat << 'EOF_SDDM' > ./$1/etc/sddm.conf.d/autologin.conf
-[Autologin]
-User=setupadmin
-#Session=lxqt-wayland.desktop
-Session=labwc.desktop
-EOF_SDDM
+#mkdir -p ./$1/etc/sddm.conf.d
+#cat << 'EOF_SDDM' > ./$1/etc/sddm.conf.d/autologin.conf
+#[Autologin]
+#User=setupadmin
+##Session=lxqt-wayland.desktop
+#Session=labwc.desktop
+#EOF_SDDM
+
+# LightDM
+mkdir -p ./$1/etc/lightdm/lightdm.conf.d/
+cat << 'EOF_LIGHTDM' > ./$1/etc/lightdm/lightdm.conf.d/99-custom.conf
+[Seat:*]
+autologin-guest=false
+autologin-user=setupadmin
+autologin-user-timeout=0
+autologin-session=labwc
+EOF_LIGHTDM
 
 
 # ③ ウィザードスクリプトの配置（Debian + LXQt + labwc 対応版）
@@ -26,6 +36,7 @@ exec > >(tee -a $HOME/wizard.log) 2>&1
 export GDK_BACKEND=wayland
 export XDG_RUNTIME_DIR=/run/user/$(id -u)
 export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus
+export LANG=C.UTF-8
 
 
 # ========================================================
@@ -49,7 +60,7 @@ while true; do
 done
 
 sudo useradd -m -s /bin/bash "$NEW_USER"
-sudo usermod -aG sudo,users,video,adm,audio,plugdev "$NEW_USER"
+sudo usermod -aG sudo,users,video,adm,audio,plugdev,autologin "$NEW_USER"
 echo "$NEW_USER:$PASS1" | sudo chpasswd
 
 # ========================================================
@@ -109,10 +120,81 @@ if [ -n "$SELECTED_LANG" ]; then
 fi
 
 # ========================================================
-# 5. 後片付けと再起動
+# 5.  Autologin labwc/xfce
 # ========================================================
-#sudo sed -i "s/setupadmin/$NEW_USER/" /etc/sddm.conf.d/autologin.conf
-sudo rm /etc/sddm.conf.d/autologin.conf
+
+# Target username (change as needed, or retrieve from another zenity prompt)
+TARGET_USER="$NEW_USER"
+CONF_DIR="/etc/lightdm/lightdm.conf.d"
+CONF_FILE="${CONF_DIR}/99-custom.conf"
+
+
+# 1. Select Autologin (Enable / Disable)
+AUTOLOGIN=$(zenity --list \
+    --title="Initial Setup (1/2) - Autologin" \
+    --text="Do you want user '${TARGET_USER}' to log in automatically at startup?" \
+    --radiolist \
+    --column="Select" --column="Option" --column="Description" \
+    TRUE  "ON"  "Enable autologin" \
+    FALSE "OFF" "Disable autologin (require password)" \
+    --width=480 --height=220)
+
+# Exit if cancelled (ESC or close button)
+#[ -z "$AUTOLOGIN" ] && exit 1
+
+# 2. Select Desktop Session
+# Note: Make sure the session names match the .desktop filenames in /usr/share/wayland-sessions/
+if [ "$AUTOLOGIN" = "ON" ]; then
+SESSION=$(zenity --list \
+    --title="Initial Setup (2/2) - Desktop Session" \
+    --text="Please select the Wayland session to use:" \
+    --radiolist \
+    --column="Select" --column="Session" --column="Description" \
+    TRUE  "labwc"        "labwc (Lightweight Wayland compositor)" \
+    FALSE "xfce-wayland" "Xfce (Wayland session)" \
+    --width=480 --height=220)
+fi
+# Exit if cancelled
+#[ -z "$SESSION" ] && exit 1
+
+#if [ "$AUTOLOGIN" = "ON" ]; then
+#sudo tee "$CONF_FILE" > /dev/null <<EOF
+#[Seat:*]
+#autologin-user=${TARGET_USER}
+#autologin-user-timeout=0
+#autologin-session=${SESSION}
+#user-session=${SESSION}
+#EOF
+#fi
+#if [ "$AUTOLOGIN" != "ON" ]; then
+#sudo tee "$CONF_FILE" > /dev/null <<EOF
+#[Seat:*]
+#user-session=${SESSION}
+#EOF
+#fi
+
+if [ "$AUTOLOGIN" = "ON" ]; then
+{
+	echo "[Seat:*]"
+	echo "autologin-user=${TARGET_USER}"
+	echo "autologin-user-timeout=0"
+	echo "autologin-session=${SESSION}"
+	echo "user-session=${SESSION}"
+} | sudo tee "$CONF_FILE" > /dev/null
+else
+#{
+#	echo "[Seat:*]"
+#	echo "user-session=${SESSION}"
+#} | sudo tee "$CONF_FILE" > /dev/null
+	sudo rm "$CONF_FILE"
+fi
+
+#echo "Configuration completed (Autologin: ${AUTOLOGIN}, Session: ${SESSION})"
+
+
+# ========================================================
+# 6. 後片付けと再起動
+# ========================================================
 sudo cp  /etc/sudoers.d/setupadmin /etc/sudoers.d/$NEW_USER
 sudo rm -rf /home/setupadmin/.config
 sudo systemctl enable setup-cleanup.service
@@ -171,6 +253,19 @@ RemainAfterExit=yes
 [Install]
 WantedBy=multi-user.target
 EOF4
+
+# 【Xfce Wayland対応】SDDM用のセッションファイルを作成
+#mkdir -p ./mnt/usr/share/wayland-sessions
+#cat << 'EOF_XFCE_WAY' > ./mnt/usr/share/wayland-sessions/xfce-wayland.desktop
+#[Desktop Entry]
+#Version=1.0
+#Name=Xfce (Wayland)
+#Comment=Run Xfce with Labwc backend
+#Exec=startxfce4 --wayland
+#Type=Application
+#DesktopNames=XFCE
+#EOF_XFCE_WAY
+
 
 mkdir -p $1/home/setupadmin/.config/labwc
 echo "/usr/local/bin/gui-wizard.sh&" > $1/home/setupadmin/.config/labwc/autostart
