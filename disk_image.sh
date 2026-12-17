@@ -158,7 +158,7 @@ echo "仕込み中: debian 14 用自動拡張サービス"
 chroot ${mount_point}/writable/ /bin/bash -c "
 systemctl enable firstboot-growroot.service
 #systemctl enable network-manager
-systemctl enable sddm 
+#systemctl enable sddm 
 systemctl enable chrony
 "
 
