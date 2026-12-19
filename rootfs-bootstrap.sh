@@ -106,7 +106,7 @@ systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 /bin/bash -c "apt-get 
 
 
 systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 apt-get -y purge cloud-init flash-kernel fwupd nano grub-efi-arm64 cinnamon lxqt-core lxqt-wayland-session lxqt-config lxqt-policykit lxqt-notificationd cinnamon-control-center-data cinnamon-control-center cinnamon-desktop-data cinnamon-l10n cinnamon-screensaver cinnamon-session-common cinnamon-session cinnamon-settings-daemon gir1.2-cinnamondesktop-3.0 libcinnamon-control-center1 libcinnamon-desktop4t64 libcinnamon-menu-3-0 libdbusmenu-lxqt0 liblxqt-backlight-helper liblxqt-l10n liblxqt2 lxqt-menu-data lxqt-qtplugin lxqt-session-l10n lxqt-session lxqt-sudo-l10n lxqt-sudo lxqt-system-theme lxqt-themes xdg-desktop-portal-lxqt
-systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 apt-get autoremove
+systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 apt-get -y autoremove
 
 systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 apt-get update
 systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 apt-get -y upgrade
