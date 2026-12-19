@@ -82,6 +82,7 @@ cp arm64/*.bin overlay
 if [ $4 == "kernel" ]; then
 # kernel
 cp ??.txt arm64
+cp hym8563.patch arm64
 cp build-kernel.sh arm64
 cp overlay/my-add.txt arm64
 chmod +x arm64/build-kernel.sh
