@@ -64,15 +64,15 @@ sudo apt-get install -y debhelper ninja-build meson pkg-config python3-mako \
 sudo apt-get -y install directx-headers-dev libclang-22-dev libclang-cpp22-dev \
     libclc-22 libclc-22-dev libllvmspirvlib-22-dev librust-paste-dev \
     librust-rustc-hash-2-dev librust-syn-dev llvm-22-dev llvm-spirv-22
-wget http://deb.debian.org/debian/pool/main/m/mesa/mesa_26.2.8-2.dsc
-wget http://deb.debian.org/debian/pool/main/m/mesa/mesa_26.2.8.orig.tar.xz
-wget http://deb.debian.org/debian/pool/main/m/mesa/mesa_26.2.8.orig.tar.xz.asc
-wget http://deb.debian.org/debian/pool/main/m/mesa/mesa_26.2.8-2.debian.tar.xz
+wget http://deb.debian.org/debian/pool/main/m/mesa/mesa_26.3.2-2.dsc
+wget http://deb.debian.org/debian/pool/main/m/mesa/mesa_26.3.2.orig.tar.xz
+wget http://deb.debian.org/debian/pool/main/m/mesa/mesa_26.3.2.orig.tar.xz.asc
+wget http://deb.debian.org/debian/pool/main/m/mesa/mesa_26.3.2-2.debian.tar.xz
 
-dpkg-source -x mesa_26.2.8-2.dsc
-cd mesa-26.2.8
+dpkg-source -x mesa_26.3.2-2.dsc
+cd mesa-26.3.2
 mk-build-deps -t "apt-get -y"
-dpkg -i mesa-build-deps_26.2.8-2_arm64.deb
+dpkg -i mesa-build-deps_26.3.2-2_arm64.deb
 
 mesa_version="$(cat VERSION)"
 echo "mesa_version=$mesa_version"
