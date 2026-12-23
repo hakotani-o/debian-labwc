@@ -81,7 +81,7 @@ apt-get install -y libarchive-dev libasound2-dev libass-dev libavcodec-dev \
     ninja-build python3-docutils wayland-protocols zlib1g-dev
 
 cd ffmpeg-v4l2request
-
+patch -p1 -i /ffmpeg-vulkan.patch
 mkdir -p /opt/v4l2player
 chown -R "$USER":"$USER" /opt/v4l2player
 
