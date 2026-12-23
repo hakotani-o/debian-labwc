@@ -75,7 +75,8 @@ git fakeroot libssl-dev libelf-dev libgnutls28-dev sudo
 
 
 
-	cp ffmpeg_debian.sh $1 && chmod +x $1/ffmpeg_debian.sh
+cp ffmpeg_debian.sh $1 && chmod +x $1/ffmpeg_debian.sh
+cp ffmpeg-vulkan.patch $1
 
 #mkdir $1/kkk && cp overlay/*.deb $1/kkk && \
 #rm -f $1/kkk/mesa-opencl-icd_*.deb $1/kkk/mesa-teflon-delegate_*.deb $1/kkk/mesa-drm-shim_*.deb && \
