@@ -9,8 +9,8 @@ linux_dir=$1
 rm -rf $linux_dir && mkdir $linux_dir
 cd $linux_dir
 
-#git clone --depth 1 https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git -b linux-7.3.y
-git clone --depth 1 https://github.com/torvalds/linux.git -b v7.4-rc7
+git clone --depth 1 https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git -b linux-7.4.y
+#git clone --depth 1 https://github.com/torvalds/linux.git -b v7.4-rc7
 
 cd linux
 
