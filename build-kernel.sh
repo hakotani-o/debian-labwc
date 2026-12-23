@@ -28,7 +28,7 @@ cp /my-add.txt .
 wget https://raw.githubusercontent.com/archlinuxarm/PKGBUILDs/refs/heads/master/core/linux-aarch64/config
 
 cp /ai-condif.sh .
-./ai-config
+./ai-config.sh
 
 # dont delete CONFIG_DRM_TI_SN65DSI86
 #sed -i '/^CONFIG_DRM_TI_SN65DSI86/d' config
