@@ -27,7 +27,7 @@ patch -p1 -i /gpu-devfreq.patch
 cp /my-add.txt .
 wget https://raw.githubusercontent.com/archlinuxarm/PKGBUILDs/refs/heads/master/core/linux-aarch64/config
 
-cp /ai-condif.sh .
+cp /ai-config.sh .
 ./ai-config.sh
 
 # dont delete CONFIG_DRM_TI_SN65DSI86
