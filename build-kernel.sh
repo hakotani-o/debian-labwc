@@ -21,33 +21,17 @@ patch -p1 -i /cc.txt || true
 # 2026-12-19 hym8563 PATCH for rk3588-orangepi-5-plus.dts
 patch -p1 -i /hym8563.patch
 
+# 2026-12-23　Changed the panthor initialization process from DEVFREQ_GOV_SIMPLE_ONDEMAND to DEVFREQ_GOV_PERFORMANCE mode.
+patch -p1 -i /gpu-devfreq.patch
+
 cp /my-add.txt .
 wget https://raw.githubusercontent.com/archlinuxarm/PKGBUILDs/refs/heads/master/core/linux-aarch64/config
 
-sed -i '/_AC97_/d' config
-sed -i '/CONFIG_WLAN_VENDOR_SILABS/d' config
-sed -i '/^CONFIG_INFINIBAND/d' config
-sed -i '/^CONFIG_SND_SOC_FSL_/d' config
-sed -i '/^CONFIG_SND_HDA/d' config
-sed -i '/^CONFIG_SND_SOC_IMX_AUDMUX/d' config
-sed -i '/^CONFIG_DRM_LONTIUM_LT8912B/d' config
-sed -i '/^CONFIG_DRM_LONTIUM_LT9611/d' config
-sed -i '/^CONFIG_DRM_LONTIUM_LT9611UXC/d' config
-sed -i '/^CONFIG_DRM_TOSHIBA_TC358767/d' config
-sed -i '/^CONFIG_DRM_TI_TFP410/d' config
+cp /ai-condif.sh .
+./ai-config
+
 # dont delete CONFIG_DRM_TI_SN65DSI86
 #sed -i '/^CONFIG_DRM_TI_SN65DSI86/d' config
-sed -i '/^CONFIG_DRM_I2C_ADV7511/d' config
-sed -i '/^CONFIG_DRM_BOCHS/d' config
-sed -i '/^CONFIG_DRM_CIRRUS_QEMU/d' config
-sed -i '/^CONFIG_DRM_LIMA/d' config
-
-sed -i '/^CONFIG_BROADCOM_PHY/d' config
-sed -i '/^CONFIG_BCM54140_PHY/d' config
-sed -i '/^CONFIG_BCM7XXX_PHY/d' config
-sed -i '/^CONFIG_BCM87XX_PHY/d' config
-sed -i '/^CONFIG_MICROCHIP_PHY/d' config
-
 
 #make defconfig
 ./scripts/kconfig/merge_config.sh -m config ./my-add.txt
