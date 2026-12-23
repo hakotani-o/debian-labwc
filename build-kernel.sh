@@ -24,6 +24,13 @@ patch -p1 -i /hym8563.patch
 # 2026-12-23　Changed the panthor initialization process from DEVFREQ_GOV_SIMPLE_ONDEMAND to DEVFREQ_GOV_PERFORMANCE mode.
 patch -p1 -i /gpu-devfreq.patch
 
+# 2026-12-23
+ wget https://raw.githubusercontent.com/armbian/build/refs/heads/main/patch/kernel/archive/rockchip64-7.4/rk3588-1234-arm64-dts-rockchip-add-HDMI-RX-audio-on-RK3588.patch
+ wget https://raw.githubusercontent.com/armbian/build/refs/heads/main/patch/kernel/archive/rockchip64-7.4/rk3588-1235-media-synopsys-hdmirx-reset-audio-on-enable.patch
+ patch -p1 -i rk3588-1234-arm64-dts-rockchip-add-HDMI-RX-audio-on-RK3588.patch
+ patch -p1 -i rk3588-1235-media-synopsys-hdmirx-reset-audio-on-enable.patch
+
+
 cp /my-add.txt .
 wget https://raw.githubusercontent.com/archlinuxarm/PKGBUILDs/refs/heads/master/core/linux-aarch64/config
 
