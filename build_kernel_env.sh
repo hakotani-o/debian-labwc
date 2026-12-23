@@ -82,10 +82,10 @@ cp arm64/*.bin overlay
 if [ $4 == "kernel" ]; then
 # kernel
 cp ??.txt arm64
-cp hym8563.patch arm64
-cp build-kernel.sh arm64
+cp hym8563.patch gpu-devfreq.patch arm64
+cp build-kernel.sh ai-config.sh arm64
 cp overlay/my-add.txt arm64
-chmod +x arm64/build-kernel.sh
+chmod +x arm64/build-kernel.sh arm64/ai-config.sh
 
 # CONFIG_CPU_FREQ_DEFAULT_GOV_CONSERVATIVE
 systemd-nspawn -D arm64 \
