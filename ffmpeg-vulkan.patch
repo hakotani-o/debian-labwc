@@ -1,0 +1,13 @@
+--- a/libavutil/hwcontext_vulkan.c	2026-12-23 12:11:33.937550994 +0900
++++ b/libavutil/hwcontext_vulkan.c	2026-12-23 12:18:44.077338580 +0900
+@@ -72,6 +72,10 @@
+ #define CHECK_CU(x) FF_CUDA_CHECK_DL(cuda_cu, cu, x)
+ #endif
+ 
++#ifndef VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME
++#define VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME "VK_KHR_portability_subset"
++#endif
++
+ typedef struct VulkanDeviceFeatures {
+     VkPhysicalDeviceFeatures2 device;
+ 
