@@ -26,7 +26,8 @@ sed -i '/^CONFIG_BCM87XX_PHY/d' config
 sed -i '/^CONFIG_MICROCHIP_PHY/d' config
 
 # 1. システムコール・リスト操作・デバッグ系の実行時オーバーヘッドを排除
-sed -i '/^CONFIG_AUDIT=/d' config
+#### Ubuntu need dont delete.
+#### sed -i '/^CONFIG_AUDIT=/d' config
 sed -i '/^CONFIG_DEBUG_LIST=/d' config
 sed -i '/^CONFIG_DYNAMIC_DEBUG=/d' config
 sed -i '/^CONFIG_DEBUG_MISC=/d' config
