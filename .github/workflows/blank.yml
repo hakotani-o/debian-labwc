@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write  # Artifactのアップロードのみなら read で十分です
+  contents: read  # Artifactのアップロードのみなら read で十分です
 
 jobs:
   command:
