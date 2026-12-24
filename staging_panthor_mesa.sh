@@ -36,20 +36,22 @@ cd ..
 rm -f *build-deps*.deb
 sudo dpkg -i *.deb
 cp *.deb /
-
+cd ..
 echo "------------------ LIBDRM 2.4.134 -----------------------"
 ls -l /*libdrm*.deb
 echo "---------------------------------------------------------"
 
+
+
 # ==========================================
-# 3. mesa-26.2.4 のビルド (Panthor特化)
+# 3. mesa-26.3.3 のビルド (Panthor特化)
 # ==========================================
-cd ..
+
 WORK_DIR="panthor-mesa-build"
 rm -rf "$WORK_DIR" && mkdir -p "$WORK_DIR" && cd "$WORK_DIR"
 
 sudo apt-get install -y debhelper ninja-build meson pkg-config python3-mako \
-    libdrm-dev libwayland-dev libwayland-bin libwayland-egl-backend-dev wayland-protocols \
+    libdrm-dev libwayland-dev libwayland-bin libwayland-egl-backend-dev wayland-protocols  venus-protocol-dev \
     libx11-dev libx11-xcb-dev libxext-dev libxdamage-dev libxfixes-dev \
     libxcb-glx0-dev libxcb-shm0-dev libxcb-dri2-0-dev libxcb-dri3-dev \
     libxcb-present-dev libxcb-randr0-dev libxcb-xfixes0-dev libxcb-sync-dev libxcb1-dev \
@@ -64,15 +66,15 @@ sudo apt-get install -y debhelper ninja-build meson pkg-config python3-mako \
 sudo apt-get -y install directx-headers-dev libclang-22-dev libclang-cpp22-dev \
     libclc-22 libclc-22-dev libllvmspirvlib-22-dev librust-paste-dev \
     librust-rustc-hash-2-dev librust-syn-dev llvm-22-dev llvm-spirv-22
-wget http://deb.debian.org/debian/pool/main/m/mesa/mesa_26.3.2-2.dsc
-wget http://deb.debian.org/debian/pool/main/m/mesa/mesa_26.3.2.orig.tar.xz
-wget http://deb.debian.org/debian/pool/main/m/mesa/mesa_26.3.2.orig.tar.xz.asc
-wget http://deb.debian.org/debian/pool/main/m/mesa/mesa_26.3.2-2.debian.tar.xz
+wget http://deb.debian.org/debian/pool/main/m/mesa/mesa_26.3.3-1.dsc
+wget http://deb.debian.org/debian/pool/main/m/mesa/mesa_26.3.3.orig.tar.xz
+wget http://deb.debian.org/debian/pool/main/m/mesa/mesa_26.3.3.orig.tar.xz.asc
+wget http://deb.debian.org/debian/pool/main/m/mesa/mesa_26.3.3-1.debian.tar.xz
 
-dpkg-source -x mesa_26.3.2-2.dsc
-cd mesa-26.3.2
+dpkg-source -x mesa_26.3.3-1.dsc
+cd mesa-26.3.3
 mk-build-deps -t "apt-get -y"
-dpkg -i mesa-build-deps_26.3.2-2_arm64.deb
+dpkg -i mesa-build-deps_26.3.3-1_arm64.deb
 
 mesa_version="$(cat VERSION)"
 echo "mesa_version=$mesa_version"
@@ -89,6 +91,9 @@ if [ -d "src/vulkan/drivers/panvk" ]; then VULKAN="panvk"; else VULKAN="panfrost
 sed -i "s/-Dvulkan-drivers=.*/-Dvulkan-drivers=${VULKAN},swrast /" debian/rules
 sed -i 's/-Dllvm=enabled/-Dllvm=disabled/g' debian/rules
 sed -i 's|usr/share/drirc.d/;|usr/share/drirc.d/ 2>/dev/null \|\| true;|g' debian/rules
+# 26.3.3 HAKO
+sed -i "s|rm debian/tmp/usr/bin/amdgpu_list_devices|#rm debian/tmp/usr/bin/amdgpu_list_devices|" debian/rules
+
 
 # ダミーパッケージと Vulkan 指示書の調整
 echo "README.rst usr/share/doc/mesa-common-dev/" > debian/mesa-drm-shim.install
@@ -112,6 +117,6 @@ echo "Freedesktop Mesa ${DETECTED_VERSION}" > /rel.txt
 cd ..
 cp *.deb /
 
-echo "=========== MESA-DEB 26.2.8 完了 ========"
+echo "=========== MESA-DEB 26.3.3 完了 ========"
 ls -l /*.deb /rel.txt
 
