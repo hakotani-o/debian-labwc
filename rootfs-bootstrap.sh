@@ -126,8 +126,14 @@ tar zxf env.tar.gz -C $1/etc/skel/
 echo "set mouse=" > $1/etc/skel/.vimrc
 
 # kernel
-mkdir $1/kkk && cp overlay/*.deb $1/kkk && \
+mkdir $1/kkk 
 cp -r kernel $1/kkk
+rm -f overlay/libdrm-dev_*.deb overlay/libegl1-mesa-dev_*.deb overlay/libgbm-dev_*.deb && \
+rm -f overlay/libgl1-mesa-dev_*.deb overlay/libgles2-mesa-dev_*.deb overlay/mesa-common-dev_*.deb && \
+rm -f overlay/mesa-opencl-icd_*.deb overlay/mesa-teflon-delegate_*.deb overlay/mesa-drm-shim_*.deb && \
+rm -f overlay/libdrm-tests_*.deb 
+cp overlay/*.deb $1/kkk
+
 
 systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 /bin/bash -c "apt-get -y purge \$(dpkg --list | grep -Ei 'linux-image|linux-headers|linux-modules|linux-rockchip' | awk '{ print \$2 }')"
 systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 /bin/bash -c "cd kkk && dpkg -i *.deb && dpkg -i kernel/*.deb"
