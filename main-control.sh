@@ -2,8 +2,10 @@
 
 #suite=plucky
 suite=forky
-Uri="http://ftp.udx.icscoe.jp/Linux/debian/"
+#Uri="http://ftp.udx.icscoe.jp/Linux/debian/"
 #Uri="http://ftp.us.debian.org/debian/"
+Uri="https://mirror.hashy0917.net/debian/"
+
 
 sudo apt-get install debian-archive-keyring
 
