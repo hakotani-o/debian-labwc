@@ -91,7 +91,7 @@ systemd-nspawn -D $1 \
   pipewire pipewire-audio wireplumber pavucontrol \
   chrony fonts-noto-cjk grub-efi-arm64 openssh-client \
 initramfs-tools vim cloud-guest-utils e2fsprogs sudo zenity apt-utils \
-task-japanese locales firmware-linux alsa-utils rsyslog vim libllvm22 \
+task-japanese locales firmware-linux firmware-realtek alsa-utils rsyslog vim libllvm22 \
 fonts-font-awesome fonts-nerd-symbols grim slurp fcitx5 fcitx5-mozc \
 network-manager network-manager-applet  python3-secretstorage \
 adwaita-icon-theme adwaita-icon-theme-legacy oxygen-icon-theme \
