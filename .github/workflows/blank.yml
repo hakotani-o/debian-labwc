@@ -47,7 +47,10 @@ jobs:
             Orange Pi 5 / 5 PLUS ディスクイメージ with Mesa for Rockchip
             ビルド日時: ${{ steps.date.outputs.now }}
             ベースカーネル: ${{ steps.kernel.outputs.kernel_version }}
-            with:
+            ---
+            CONFIG_CMA_SIZE_MBYTES=256 -> 512 2026-12-26
+            ---
+            
           # 注意: Artifactのnameには「/」などの記号が使えないためハイフン等にします
           draft: false
           prerelease: false
