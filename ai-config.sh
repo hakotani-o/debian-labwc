@@ -1,5 +1,5 @@
 #!/bin/bash
-set -x
+set -eE
 
 ed -i '/^CONFIG_MEDIA_DIGITAL_TV_SUPPORT=/d' config
 sed -i '/^CONFIG_MEDIA_ANALOG_TV_SUPPORT=/d' config
