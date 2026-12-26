@@ -13,7 +13,7 @@ cleanup_loopdev() {
     if [ -b "${loop}" ]; then
         for part in "${loop}"p*; do
             if mnt=$(findmnt -n -o target -S "$part"); then
-                umount "${mnt}"
+                umount -R "${mnt}"
             fi
         done
         losetup -d "${loop}"
