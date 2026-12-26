@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # ディスクイメージを作成するために必要なツールをインストール
-sudo apt-get update && sudo apt-get -y install  systemd-container debootstrap
+apt-get update && apt-get -y install  systemd-container debootstrap
 
 rm -rf arm64
 mkdir arm64
