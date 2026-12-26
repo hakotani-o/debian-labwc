@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eE
 
-ed -i '/^CONFIG_MEDIA_DIGITAL_TV_SUPPORT=/d' config
+sed -i '/^CONFIG_MEDIA_DIGITAL_TV_SUPPORT=/d' config
 sed -i '/^CONFIG_MEDIA_ANALOG_TV_SUPPORT=/d' config
 sed -i '/^CONFIG_MICROCHIP_PHY=/d' config
 sed -i '/^CONFIG_MMC_TOSHIBA_PCI=/d' config
