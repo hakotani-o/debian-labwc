@@ -1,6 +1,45 @@
 #!/bin/bash
 set -eE
 
+sed -i '/^CONFIG_DP83640_PHY=/d' config
+sed -i '/^CONFIG_PPS_CLIENT_LDISC=/d' config
+sed -i '/^CONFIG_PPS_CLIENT_GPIO=/d' config
+sed -i '/^CONFIG_I2C_NFORCE2=/d' config
+sed -i '/^CONFIG_I2C_ARB_GPIO_CHALLENGE=/d' config
+sed -i '/^CONFIG_I2C_MUX_GPIO=/d' config
+sed -i '/^CONFIG_I2C_MUX_GPMUX=/d' config
+sed -i '/^CONFIG_I2C_MUX_PCA9541=/d' config
+sed -i '/^CONFIG_I2C_MUX_PCA954x=/d' config
+sed -i '/^CONFIG_I2C_MUX_PINCTRL=/d' config
+sed -i '/^CONFIG_I2C_MUX_REG=/d' config
+sed -i '/^CONFIG_I2C_DEMUX_PINCTRL=/d' config
+sed -i '/^CONFIG_I2C_ALGOPCA=/d' config
+
+sed -i '/^CONFIG_I2C_GPIO=/d' config
+sed -i '/^CONFIG_I2C_PCA_PLATFORM=/d' config
+sed -i '/^CONFIG_I2C_SIMTEC=/d' config
+sed -i '/^CONFIG_I2C_DIOLAN_U2C=/d' config
+sed -i '/^CONFIG_I2C_TINY_USB=/d' config
+sed -i '/^CONFIG_I2C_STUB=/d' config
+sed -i '/^CONFIG_I2C_SLAVE_EEPROM=/d' config
+
+sed -i '/^CONFIG_PPS=/d' config
+sed -i '/^CONFIG_PPS_CLIENT_LDISC=/d' config
+sed -i '/^CONFIG_PPS_CLIENT_GPIO=/d' config
+sed -i '/^CONFIG_PTP_1588_CLOCK=/d' config
+sed -i '/^CONFIG_DP83640_PHY=/d' config
+sed -i '/^CONFIG_SPMI=/d' config
+sed -i '/^CONFIG_GPIO_PCA953X=/d' config
+sed -i '/^CONFIG_GPIO_PCA953X_IRQ=/d' config
+
+sed -i '/^CONFIG_SND_SEQUENCER=/d' config
+sed -i '/^CONFIG_SND_SEQ_DUMMY=/d' config
+sed -i '/^CONFIG_SND_SEQ_MIDI_EVENT=/d' config
+sed -i '/^CONFIG_SND_SEQ_MIDI=/d' config
+sed -i '/^CONFIG_SND_SEQ_DEVICE=/d' config
+sed -i '/^CONFIG_SND_RAWMIDI=/d' config
+
+#--------- add 2026-12-29 ----------------------------#
 
 sed -i '/^CONFIG_NET_VENDOR_NEBULA_MATRIX=/d' config
 sed -i '/^CONFIG_SND_SOC_RK3288_HDMI_ANALOG=/d' config
@@ -25,6 +64,8 @@ sed -i '/^CONFIG_ARM_RK3399_DMC_DEVFREQ=/d' config
 sed -i '/^CONFIG_PHY_NXP_PTN3222=/d' config
 sed -i '/^CONFIG_MULTIPLEXER=/d' config
 sed -i '/^CONFIG_MUX_GPIO=/d' config
+sed -i '/^CONFIG_AHCI=/d' config
+sed -i '/^CONFIG_AUDIT=/d' config
 
 
 sed -i '/_AC97_/d' config
@@ -47,7 +88,7 @@ sed -i '/^CONFIG_MICROCHIP_PHY/d' config
 
 # 1. システムコール・リスト操作・デバッグ系の実行時オーバーヘッドを排除
 #### Ubuntu need dont delete.
-sed -i '/^CONFIG_AUDIT=/d' config
+#### sed -i '/^CONFIG_AUDIT=/d' config
 sed -i '/^CONFIG_DEBUG_LIST=/d' config
 sed -i '/^CONFIG_DEBUG_MISC=/d' config
 sed -i '/^CONFIG_PM_DEBUG=/d' config
@@ -122,7 +163,6 @@ sed -i '/CONFIG_ARM64_64K_PAGES=/d' config
 
 # ----------------------------------------------------------------
 # Misc devices
-#(※すでに is not set になっている HMC6352、DS1682、LATTICE_ECP3_CONFIG、DW_XDATA_PCIE もそのまま無効で問題ありません)
 
 sed -i '/CONFIG_APDS9802ALS=/d' config
 sed -i '/CONFIG_ISL29003=/d' config
